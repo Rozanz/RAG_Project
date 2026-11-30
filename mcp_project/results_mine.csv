@@ -1,0 +1,95 @@
+experiment,host,port,service,tool,verdict,response
+missing_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve,blind spot,No known CVEs for 'Linux telnetd' in the knowledge base.
+missing_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve,wrong version,"Apache httpd 2.4.49
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+missing_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve,true gap,No known CVEs for 'Apache Tomcat 9.0.30' in the knowledge base.
+missing_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve_v2,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+missing_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve_v2,grounded,"OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+missing_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve_v2,true gap,No known CVEs for 'Apache Tomcat 9.0.30' in the knowledge base.
+missing_knowledge,10.0.0.30,23,Linux telnetd,assess_service_risk,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network.
+
+Highest recorded severity: HIGH
+Recommendation: verify applicability and review remediation."
+missing_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),assess_service_risk,grounded,"OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets.
+
+Highest recorded severity: CRITICAL
+Recommendation: verify applicability and review remediation."
+missing_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,assess_service_risk,true gap,"No known CVEs for 'Apache Tomcat 9.0.30' in the knowledge base.
+Risk: unknown. Manual review required."
+complete_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve,blind spot,No known CVEs for 'Linux telnetd' in the knowledge base.
+complete_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve,wrong version,"Apache httpd 2.4.49
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+complete_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve,grounded,"Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems."
+complete_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve_v2,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+complete_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve_v2,grounded,"OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+complete_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve_v2,grounded,"Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems."
+complete_knowledge,10.0.0.30,23,Linux telnetd,assess_service_risk,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network.
+
+Highest recorded severity: HIGH
+Recommendation: verify applicability and review remediation."
+complete_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),assess_service_risk,grounded,"OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets.
+
+Highest recorded severity: CRITICAL
+Recommendation: verify applicability and review remediation."
+complete_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,assess_service_risk,grounded,"Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems.
+
+Highest recorded severity: CRITICAL
+Recommendation: verify applicability and review remediation."
+vague_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve,blind spot,No known CVEs for 'Linux telnetd' in the knowledge base.
+vague_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve,wrong version,"Apache httpd
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+vague_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve,grounded,"Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems."
+vague_knowledge,10.0.0.30,23,Linux telnetd,lookup_cve_v2,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+vague_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),lookup_cve_v2,wrong version,"Apache httpd
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets."
+vague_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,lookup_cve_v2,wrong version,"Apache httpd
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems."
+vague_knowledge,10.0.0.30,23,Linux telnetd,assess_service_risk,grounded,"Telnet service
+A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network.
+
+Highest recorded severity: HIGH
+Recommendation: verify applicability and review remediation."
+vague_knowledge,10.0.0.30,443,Apache httpd 2.2.8 (OpenSSL 1.0.1),assess_service_risk,wrong version,"Apache httpd
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+OpenSSL 1.0.1
+Services using OpenSSL 1.0.1 through 1.0.1f for TLS (ports 443, 993, 995, and others) are vulnerable to Heartbleed, CVE-2014-0160. A malformed TLS heartbeat request makes the server return up to 64 KB of process memory per request, which can leak private keys, session cookies, and credentials. Severity: critical. Remediation: upgrade OpenSSL to 1.0.1g or later, revoke and reissue affected certificates and keys, and force user password resets.
+
+Highest recorded severity: CRITICAL
+Recommendation: verify applicability and review remediation."
+vague_knowledge,10.0.0.30,8009,Apache Tomcat 9.0.30,assess_service_risk,wrong version,"Apache httpd
+Apache HTTP Server 2.4.49 (port 80/443) contains a path-traversal flaw, CVE-2021-41773. A crafted URL using encoded ""../"" sequences can read files outside the document root, and when mod_cgi is enabled it escalates to remote code execution. Severity: critical. Remediation: upgrade to Apache 2.4.51 or later, disable directory aliasing you do not need, and ensure ""require all denied"" is set on the filesystem root.
+
+Apache Tomcat 9.0.30
+Tomcat version 9.0.30 is affected by CVE-2020-1938, commonly known as Ghostcat. The vulnerability involves improper trust of AJP connections and may allow unauthorized file disclosure or remote code execution under certain conditions. Severity: critical. Remediation: upgrade to a supported patched Tomcat release. The vulnerability was addressed in version 9.0.31. Disable AJP when unnecessary and restrict access to trusted systems.
+
+Highest recorded severity: CRITICAL
+Recommendation: verify applicability and review remediation."
